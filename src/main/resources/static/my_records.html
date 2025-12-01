@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Medical Records</title>
+
+  <link rel="stylesheet" href="/CSS/my_records.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2 style="margin:0; font-size:20px;">🏥 Patient Service Center</h2>
+  <div class="user-info">
+    <button onclick="logout()" style="background:rgba(255,255,255,0.2); border:none; color:white; padding:5px 12px; border-radius:4px; cursor:pointer;">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <a href="patient_home.html" class="menu-item">👤 Profile</a>
+    <a href="appointment.html" class="menu-item">📅 Book Appointment</a>
+    <a href="my_appointments.html" class="menu-item">📋 My Appointments</a>
+    <a href="my_records.html" class="menu-item active">📄 Medical Records</a>
+  </div>
+
+  <div class="content">
+    <h2 style="margin-top:0; color:#333; margin-bottom:20px;">Electronic Medical Records</h2>
+    <div id="recordList">
+      <div style="color:#999; text-align:center; padding:50px;">Loading data...</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/request.js"></script>
+<script src="js/my_records.js"></script>
+
+</body>
+</html>

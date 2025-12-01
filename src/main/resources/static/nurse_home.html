@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nurse Workbench</title>
+
+  <link rel="stylesheet" href="/CSS/nurse_home.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>👩‍⚕️ Nurse Dispensing Center</h2>
+  <button onclick="logout()" style="background:rgba(255,255,255,0.2); border:none; color:white; padding:6px 12px; border-radius:4px; cursor:pointer;">Logout</button>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3 style="margin-top:0; color:#333;">💊 Pending Dispensing Tasks</h3>
+    <table>
+      <thead>
+      <tr>
+        <th>Patient Name</th>
+        <th>Medication Name (Medication)</th>
+        <th>Usage/Dosage (Usage)</th>
+        <th width="120">Action</th>
+      </tr>
+      </thead>
+      <tbody id="taskList"></tbody>
+    </table>
+    <div id="emptyMsg" style="display:none; text-align:center; padding:40px; color:#999;">No pending dispensing tasks currently.</div>
+  </div>
+</div>
+
+<script src="js/request.js"></script>
+<script src="js/nurse_home.js"></script>
+</body>
+</html>

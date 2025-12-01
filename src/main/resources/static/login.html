@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Medical System - Secure Login</title>
+
+	<link rel="stylesheet" href="/CSS/login.css">
+</head>
+<body>
+
+<div class="login-box">
+	<h2>🏥 Medical Management System</h2>
+	<div class="form-group">
+		<label>Account</label>
+		<input type="text" id="username" placeholder="Enter Username">
+	</div>
+	<div class="form-group">
+		<label>Password</label>
+		<input type="password" id="password" placeholder="Enter Password">
+	</div>
+	<button onclick="doLogin()">Login Now</button>
+	<div id="errorMsg" class="error-msg"></div>
+	<div style="margin-top: 15px; font-size: 14px; color: #666;">
+		No account? <a href="register.html" style="color: #1890ff; text-decoration: none;">Register here</a>
+	</div>
+</div>
+
+<script src="js/request.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

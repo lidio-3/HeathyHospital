@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>System Management Backend</title>
+
+	<link rel="stylesheet" href="/CSS/admin_dashboard.css">
+</head>
+<body>
+
+<div class="navbar">
+	<h2>⚙️ Hospital Management Backend (Admin)</h2>
+	<button onclick="logout()" class="btn btn-danger">Logout</button>
+</div>
+
+<div class="container">
+	<div class="sidebar">
+		<div class="menu-item active" onclick="switchTab('users')">👥 User and Doctor Management</div>
+		<div class="menu-item" onclick="switchTab('schedule')">📅 Intelligent Scheduling Center</div>
+	</div>
+
+	<div class="content">
+		<div id="panel-users" class="panel active">
+			<div class="card">
+				<h3 style="margin-top:0;">Add New Doctor</h3>
+				<div class="form-row">
+					<input type="text" id="newUsername" placeholder="Login Username (e.g., doc_zhang)">
+					<input type="text" id="newPassword" placeholder="Login Password" value="123456">
+					<input type="text" id="newRealName" placeholder="Real Name">
+				</div>
+				<div class="form-row">
+					<select id="deptSelect"><option>Loading...</option></select>
+					<select id="titleSelect">
+						<option value="医师">Physician</option>
+						<option value="主治医师">Attending Physician</option>
+						<option value="主任医师">Chief Physician</option>
+					</select>
+					<button class="btn btn-primary" onclick="addDoctor()">➕ Create Doctor Account</button>
+				</div>
+			</div>
+
+			<div class="card">
+				<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+					<h3>System User List</h3>
+					<div>
+						<input type="text" id="userKeyword" placeholder="Search username/real name..." style="width:200px;">
+						<button class="btn btn-primary" onclick="searchUsers()">🔍 Search</button>
+					</div>
+				</div>
+
+				<table>
+					<thead>
+					<tr>
+						<th>ID</th>
+						<th>Username</th>
+						<th>Role</th>
+						<th>Real Name</th>
+						<th>Status</th>
+						<th>Action</th>
+					</tr>
+					</thead>
+					<tbody id="userTable"></tbody>
+				</table>
+
+				<div id="pagination" style="margin-top:20px; display:flex; justify-content:flex-end; gap:10px; align-items:center;">
+				</div>
+			</div>
+		</div>
+
+		<div id="panel-schedule" class="panel">
+			<div class="card">
+				<h3>📅 Batch Generate Schedule</h3>
+				<p style="color:#666; margin-bottom:20px;">Select doctor and date range, system will automatically filter existing schedules.</p>
+
+				<div class="form-row">
+					<label>Select Doctor:</label>
+					<select id="schDoctorSelect"></select>
+				</div>
+				<div class="form-row">
+					<label>Start Date:</label>
+					<input type="date" id="startDate">
+				</div>
+				<div class="form-row">
+					<label>End Date:</label>
+					<input type="date" id="endDate">
+				</div>
+				<div class="form-row">
+					<label>Time Slot:</label>
+					<select id="timeSlot">
+						<option value="AM">Morning (08:30 - 11:30)</option>
+						<option value="PM">Afternoon (14:00 - 17:00)</option>
+					</select>
+				</div>
+				<div class="form-row">
+					<label>Max Appointments:</label>
+					<input type="number" id="maxCount" value="20">
+				</div>
+				<button class="btn btn-success" onclick="generateSchedule()" style="padding:10px 20px;">🚀 Generate Batch Now</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="js/request.js"></script>
+<script src="js/admin_dashboard.js"></script>
+</body>
+</html>

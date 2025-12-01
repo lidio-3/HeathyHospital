@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Doctor Workbench</title>
+
+	<link rel="stylesheet" href="/CSS/doctor_home.css">
+</head>
+<body>
+
+<div class="navbar">
+	<h2>👨‍⚕️ Doctor Workstation</h2>
+	<div><span id="docName" style="margin-right:10px; font-weight:bold;"></span> <button onclick="logout()" style="background:rgba(255,255,255,0.2); border:none; color:white; padding:5px 12px; border-radius:4px; cursor:pointer;">Logout</button></div>
+</div>
+
+<div class="container">
+	<div class="left-nav">
+		<div class="nav-item active" onclick="switchTab('pending')">🕒 Waiting Patients</div>
+		<div class="nav-item" onclick="switchTab('history')">👥 Patient Medical Record Library</div>
+	</div>
+
+	<div id="panel-pending" class="main-panel active">
+		<div style="display:flex; gap:20px; height:100%;">
+			<div class="card" style="flex:1; overflow-y:auto;">
+				<h3 style="margin-top:0; border-bottom:1px solid #eee; padding-bottom:10px;">Today's Waiting Queue</h3>
+				<div id="patientList">Loading...</div>
+			</div>
+			<div class="card" id="treatPanel" style="flex:1.5; display:none; overflow-y:auto; border-top: 4px solid #52c41a;">
+				<h3 style="margin-top:0; color:#1890ff;">Consulting: <span id="curPatName" style="color:#333;"></span></h3>
+				<input type="hidden" id="curAptId"><input type="hidden" id="curPatId">
+
+				<label>1. Patient Symptoms (Symptom)</label>
+				<textarea id="symptom" rows="3" placeholder="Record symptoms described by patient..."></textarea>
+
+				<label>2. Diagnosis Result (Diagnosis)</label>
+				<textarea id="diagnosis" rows="3" placeholder="Doctor's diagnosis opinion..."></textarea>
+
+				<div style="background:#f6ffed; border:1px solid #b7eb8f; padding:15px; border-radius:6px; margin-top:20px;">
+					<label style="margin-top:0; color:#389e0d;">3. Electronic Prescription (Medication) - Sync to Nurse Station</label>
+					<input type="text" id="medication" placeholder="Medication Name (e.g., Amoxicillin)" style="margin-bottom:10px;">
+					<input type="text" id="usage" placeholder="Usage/Dosage (e.g., 3 times a day, after meals)">
+				</div>
+
+				<button onclick="submitRecord()" style="width:100%; padding:12px; background:#1890ff; color:white; border:none; border-radius:6px; margin-top:20px; cursor:pointer; font-size:16px;">✅ Submit Record & Issue Prescription</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="panel-history" class="main-panel">
+		<div class="card" style="height:100%; overflow-y:auto;">
+			<h3 style="margin-top:0; border-bottom:1px solid #eee; padding-bottom:10px;">My Consultation Records</h3>
+			<div id="historyList">Loading...</div>
+		</div>
+	</div>
+</div>
+
+<div id="historyModal" class="modal-overlay">
+	<div class="modal-content">
+		<span class="modal-close" onclick="closeHistoryModal()">×</span>
+		<h3 id="modalTitle">Historical Medical Records</h3>
+		<hr style="border:0; border-bottom:1px solid #eee; margin-bottom:20px;">
+		<div id="modalBody">Loading...</div>
+	</div>
+</div>
+
+<script src="js/request.js"></script>
+<script src="js/doctor_home.js"></script>
+</body>
+</html>

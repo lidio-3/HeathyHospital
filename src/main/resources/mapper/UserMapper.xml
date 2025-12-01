@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medical.system.mapper.UserMapper">
+
+    <select id="loginQuery" resultType="com.medical.system.entity.User">
+        SELECT * FROM sys_user WHERE username = #{username} AND password = #{password}
+    </select>
+
+    <select id="findByUsername" resultType="com.medical.system.entity.User">
+        SELECT * FROM sys_user WHERE username = #{username}
+    </select>
+
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO sys_user (username, password, role, status)
+        VALUES (#{username}, #{password}, #{role}, #{status})
+    </insert>
+
+</mapper>

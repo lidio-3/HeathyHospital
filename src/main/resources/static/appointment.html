@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Intelligent Appointment Booking</title>
+
+	<link rel="stylesheet" href="/CSS/appointment.css">
+</head>
+<body>
+
+<div class="navbar">
+	<h2 style="margin:0; font-size:20px;">🏥 Intelligent Triage System</h2>
+	<button onclick="logout()" style="background:rgba(255,255,255,0.2); border:none; color:white; padding:6px 15px; border-radius:4px; cursor:pointer;">Logout</button>
+</div>
+
+<div class="container">
+	<div class="sidebar">
+		<a href="patient_home.html" class="menu-item">👤 Profile</a>
+		<a href="appointment.html" class="menu-item active">📅 Book Appointment</a>
+		<a href="my_appointments.html" class="menu-item">📋 My Appointments</a>
+		<a href="my_records.html" class="menu-item">📄 Medical Records</a>
+	</div>
+
+	<div class="content">
+		<div class="search-box">
+			<h2 style="color:#333;">What are your symptoms?</h2>
+			<p style="color:#888;">Enter symptoms (e.g., headache, fracture, eye pain), and the system will intelligently match you with a specialist.</p>
+			<div class="input-group">
+				<input type="text" id="symptomInput" class="input-symptom" placeholder="Enter symptom keywords...">
+				<button class="btn-search" onclick="doSearch()">Match Specialist</button>
+			</div>
+		</div>
+
+		<h3 id="resultTitle" style="border-left: 4px solid #1890ff; padding-left: 10px; color: #333;">Recommended Results</h3>
+		<div id="resultList" class="result-grid">
+			<div style="color:#999; grid-column: 1/-1; text-align: center; padding: 20px;">Loading data...</div>
+		</div>
+	</div>
+</div>
+
+<script src="js/request.js"></script>
+<script src="js/appointment.js"></script>
+</body>
+</html>
